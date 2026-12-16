@@ -1,0 +1,565 @@
+<Window x:Class="PhoneMic.Windows.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:PhoneMic.Windows.Controls"
+        Title="Phone Mic"
+        Icon="pack://application:,,,/Assets/icon.ico"
+        Width="1040" Height="660"
+        MinWidth="920" MinHeight="600"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+
+    <Border CornerRadius="22" BorderBrush="#2A356B" BorderThickness="1.2" ClipToBounds="True">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#090D24" Offset="0.0"/>
+                <GradientStop Color="#06091A" Offset="0.55"/>
+                <GradientStop Color="#0D1230" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Border.Background>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="215"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ==================== سایدبار چپ ==================== -->
+            <Border Grid.Column="0" BorderBrush="#1D2552" BorderThickness="0,0,1,0" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#141842" Offset="0.0"/>
+                        <GradientStop Color="#101538" Offset="0.65"/>
+                        <GradientStop Color="#0B0F29" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- لوگوی استودیویی غیرنئونی هماهنگ با نسخه اندروید -->
+                    <StackPanel Grid.Row="0" Margin="0,30,0,24" HorizontalAlignment="Center">
+                        <Border Width="72" Height="72" CornerRadius="18" Background="#1A1E29"
+                                BorderBrush="#333C52" BorderThickness="1" Margin="0,0,0,10" ClipToBounds="True">
+                            <Image Source="pack://application:,,,/Assets/logo.png" Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Border>
+
+                        <TextBlock Text="Phone Mic" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Turn your phone&#x0a;into a microphone" FontSize="12.5" Foreground="{StaticResource TextSecondary}"
+                                   TextAlignment="Center" Margin="0,6,0,0" LineHeight="18"/>
+                    </StackPanel>
+
+                    <!-- دکمه‌های ناوبری -->
+                    <StackPanel Grid.Row="1">
+                        <Button Command="{Binding NavigateCommand}" CommandParameter="Home">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButton}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsHomePage}" Value="True">
+                                            <Setter Property="Tag" Value="Active"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="17" Height="17" Stretch="Uniform"/>
+                                <TextBlock Text="Home" Margin="14,0,0,0" FontSize="14" FontWeight="Medium" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateCommand}" CommandParameter="Settings">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButton}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsSettingsPage}" Value="True">
+                                            <Setter Property="Tag" Value="Active"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="17" Height="17" Stretch="Uniform"/>
+                                <TextBlock Text="Settings" Margin="14,0,0,0" FontSize="14" FontWeight="Medium" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Command="{Binding NavigateCommand}" CommandParameter="About">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButton}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsAboutPage}" Value="True">
+                                            <Setter Property="Tag" Value="Active"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Width="17" Height="17" Stretch="Uniform"/>
+                                <TextBlock Text="About" Margin="14,0,0,0" FontSize="14" FontWeight="Medium" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- تصویرسازی شب پایین سایدبار -->
+                    <Viewbox Grid.Row="2" VerticalAlignment="Bottom" Stretch="UniformToFill" Height="170" Opacity="0.88" IsHitTestVisible="False">
+                        <Canvas Width="215" Height="170">
+                            <Ellipse Canvas.Left="108" Canvas.Top="14" Width="62" Height="62" Opacity="0.35">
+                                <Ellipse.Fill>
+                                    <RadialGradientBrush>
+                                        <GradientStop Color="#C4B5FD" Offset="0"/>
+                                        <GradientStop Color="#00141842" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <Ellipse Canvas.Left="127" Canvas.Top="33" Width="24" Height="24" Fill="#EDE9FE"/>
+                            <Path Data="M 0,126 L 42,84 L 88,114 L 138,72 L 185,104 L 215,86 L 215,170 L 0,170 Z" Fill="#1B2157"/>
+                            <Path Data="M 0,141 L 55,100 L 115,130 L 172,92 L 215,122 L 215,170 L 0,170 Z" Fill="#121840"/>
+                            <Path Data="M 0,170 L 10,118 L 22,160 L 34,110 L 48,158 L 62,126 L 74,166 L 145,166 L 160,122 L 174,160 L 188,114 L 202,156 L 215,128 L 215,170 Z" Fill="#070B1E"/>
+                        </Canvas>
+                    </Viewbox>
+                </Grid>
+            </Border>
+
+            <!-- ==================== بخش محتوای اصلی ==================== -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="42"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- نوار عنوان -->
+                <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,6,14,0">
+                        <Button Style="{StaticResource WindowControlBtn}" Click="Minimize_Click" Content="—"/>
+                        <Button Style="{StaticResource WindowControlBtn}" Click="Maximize_Click" Content="□"/>
+                        <Button Style="{StaticResource WindowControlBtn}" Click="Close_Click" Content="✕"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ==================== صفحه HOME ==================== -->
+                <Grid Grid.Row="1" Margin="26,2,26,20" Visibility="{Binding IsHomePage, Converter={StaticResource BoolToVis}}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="56"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- ردیف بالا: بنر وضعیت اتصال + دکمه Copy IP و Disconnect -->
+                    <Border Grid.Row="0" Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="16" Padding="20,14" Margin="0,0,0,18">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Ellipse Grid.Column="0" Width="12" Height="12" VerticalAlignment="Top" Margin="0,6,14,0">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="#FFB703"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                                <Setter Property="Fill" Value="#00F5A0"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsListening}" Value="False">
+                                                <Setter Property="Fill" Value="#FF4D6D"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding StatusTitle}" FontSize="19" FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="#F1F5FF"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                                    <Setter Property="Foreground" Value="#00F5A0"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding StatusSubtitle}" FontSize="13" Foreground="{StaticResource TextSecondary}" Margin="0,3,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource GlassPillButton}" Command="{Binding CopyIpAddressCommand}" Margin="0,0,8,0" ToolTip="Copy PC Local IP">
+                                    <TextBlock Text="Copy IP" FontSize="12.5" FontWeight="Medium"/>
+                                </Button>
+                                <Button Style="{StaticResource GlassPillButton}" Command="{Binding DisconnectCommand}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="⊘" Margin="0,0,6,0" FontSize="13"/>
+                                        <TextBlock Text="Disconnect" FontSize="12.5" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- بنر هشدار Anti-Echo -->
+                    <Border Grid.Row="1" Background="#3A2212" BorderBrush="#F59E0B" BorderThickness="1"
+                            CornerRadius="12" Padding="14,10" Margin="0,0,0,14"
+                            Visibility="{Binding ShowAntiEchoBanner, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding AntiEchoBannerTitle}" Foreground="#FDE68A" FontSize="13.5" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding AntiEchoBannerSubtitle}" Foreground="#FCD34D" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,10,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource GlassPillButton}" Content="Download VB-Cable" Command="{Binding DownloadVbCableCommand}" Margin="0,0,8,0"/>
+                                <Button Style="{StaticResource GlassPillButton}" Content="Sound Settings" Command="{Binding OpenSoundRecordingSettingsCommand}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- ردیف میانی -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="260"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- ستون وسط: میکروفن و کنترلرها -->
+                        <Grid Grid.Column="0" Margin="0,0,18,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="125"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="125"/>
+                                </Grid.ColumnDefinitions>
+
+                                <controls:NeonWaveformControl Grid.Column="0" Height="115" Margin="0,0,16,0"
+                                                              AudioLevel="{Binding AudioLevel}"
+                                                              IsActive="{Binding IsListening}"
+                                                              IsRightSide="False"/>
+
+                                <Grid Grid.Column="1" Width="178" Height="178">
+                                    <Ellipse Fill="#0D1438" Stroke="{StaticResource CyanPurpleGradient}" StrokeThickness="5">
+                                        <Ellipse.Effect>
+                                            <DropShadowEffect Color="#4F46E5" BlurRadius="28" ShadowDepth="0" Opacity="0.72"/>
+                                        </Ellipse.Effect>
+                                    </Ellipse>
+                                    <Ellipse Margin="10" Stroke="#20306E" StrokeThickness="1"/>
+
+                                    <Viewbox Width="72" Height="72">
+                                        <Canvas Width="64" Height="64">
+                                            <Rectangle Canvas.Left="22" Canvas.Top="8" Width="20" Height="30" RadiusX="10" RadiusY="10" Fill="#DCE6FF"/>
+                                            <Path Data="M 15,30 A 17,17 0 0 0 49,30" Stroke="#DCE6FF" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                            <Line X1="32" Y1="47" X2="32" Y2="56" Stroke="#DCE6FF" StrokeThickness="4.5"/>
+                                            <Line X1="22" Y1="56" X2="42" Y2="56" Stroke="#DCE6FF" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                        </Canvas>
+                                    </Viewbox>
+                                </Grid>
+
+                                <controls:NeonWaveformControl Grid.Column="2" Height="115" Margin="16,0,0,0"
+                                                              AudioLevel="{Binding AudioLevel}"
+                                                              IsActive="{Binding IsListening}"
+                                                              IsRightSide="True"/>
+                            </Grid>
+
+                            <TextBlock Grid.Row="1" Text="{Binding ListeningLabel}" FontSize="17" FontWeight="Medium"
+                                       Foreground="#D7E0FF" HorizontalAlignment="Center" Margin="0,8,0,18"/>
+
+                            <Border Grid.Row="2" Background="#12183E" BorderBrush="#28346B" BorderThickness="1"
+                                    CornerRadius="42" Padding="26,12" HorizontalAlignment="Center" Margin="0,0,0,10">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <StackPanel Margin="0,0,28,0" HorizontalAlignment="Center">
+                                        <Button Style="{StaticResource RoundActionBtn}" Command="{Binding TogglePauseCommand}">
+                                            <TextBlock Text="❚❚" FontSize="14"/>
+                                        </Button>
+                                        <TextBlock Text="{Binding PauseButtonLabel}" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                                   HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                    </StackPanel>
+
+                                    <StackPanel Margin="0,0,28,0" HorizontalAlignment="Center">
+                                        <Button Width="56" Height="56" Command="{Binding ToggleStartStopCommand}" Cursor="Hand">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="stopCircle" CornerRadius="28">
+                                                        <Border.Background>
+                                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                                <GradientStop Color="#FF4D79" Offset="0"/>
+                                                                <GradientStop Color="#E11D48" Offset="1"/>
+                                                            </LinearGradientBrush>
+                                                        </Border.Background>
+                                                        <Border.Effect>
+                                                            <DropShadowEffect Color="#FF3B6B" BlurRadius="22" ShadowDepth="0" Opacity="0.75"/>
+                                                        </Border.Effect>
+                                                        <Border Width="17" Height="17" Background="White" CornerRadius="3"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="stopCircle" Property="Opacity" Value="0.9"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <TextBlock Text="{Binding StopButtonLabel}" FontSize="12" Foreground="White" FontWeight="Medium"
+                                                   HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                    </StackPanel>
+
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <Button Style="{StaticResource RoundActionBtn}" Command="{Binding NavigateCommand}" CommandParameter="Settings">
+                                            <TextBlock Text="⚙" FontSize="18"/>
+                                        </Button>
+                                        <TextBlock Text="Settings" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                                                   HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- ستون راست: ۳ کارت اطلاعات -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                            <!-- کارت ۱: Audio Level -->
+                            <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                                    BorderThickness="1" CornerRadius="16" Padding="18,16" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid Margin="0,0,0,12">
+                                        <TextBlock Text="Audio Level" FontSize="14.5" FontWeight="Medium" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                        <TextBlock HorizontalAlignment="Right" FontSize="20" FontWeight="SemiBold" Foreground="White">
+                                            <Run Text="{Binding AudioLevelPercent, Mode=OneWay}"/><Run Text="%"/>
+                                        </TextBlock>
+                                    </Grid>
+
+                                    <ProgressBar Value="{Binding AudioLevelPercent, Mode=OneWay}" Maximum="100" Height="9" Background="#1D2654" BorderThickness="0">
+                                        <ProgressBar.Template>
+                                            <ControlTemplate TargetType="ProgressBar">
+                                                <Border Background="{TemplateBinding Background}" CornerRadius="4.5" ClipToBounds="True">
+                                                    <Grid x:Name="PART_Track">
+                                                        <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="4.5"
+                                                                Background="{StaticResource LevelBarGradient}"/>
+                                                    </Grid>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </ProgressBar.Template>
+                                    </ProgressBar>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- کارت ۲: Device Info -->
+                            <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                                    BorderThickness="1" CornerRadius="16" Padding="18,16" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <TextBlock Text="Device Info" FontSize="14.5" FontWeight="Medium" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0" Width="32" Height="50" CornerRadius="6" BorderThickness="2"
+                                                BorderBrush="{StaticResource CyanPurpleGradient}" Background="#141C47" Margin="4,0,16,0">
+                                            <Border Width="10" Height="2" Background="#6366F1" VerticalAlignment="Bottom" Margin="0,0,0,4" CornerRadius="1"/>
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding DeviceName}" FontSize="15" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                <Ellipse Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,7,0">
+                                                    <Ellipse.Style>
+                                                        <Style TargetType="Ellipse">
+                                                            <Setter Property="Fill" Value="#64748B"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                                                    <Setter Property="Fill" Value="#00F5A0"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Ellipse.Style>
+                                                </Ellipse>
+                                                <TextBlock Text="{Binding DeviceStatusText}" FontSize="12" Foreground="#A5B4DF"/>
+                                                <TextBlock Text=" • " Foreground="#4E5B8C" FontSize="12"/>
+                                                <TextBlock Text="{Binding ConnectionBadge}" FontSize="12" Foreground="#7DD3FC"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- کارت ۳: Quality -->
+                            <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                                    BorderThickness="1" CornerRadius="16" Padding="18,16">
+                                <StackPanel>
+                                    <TextBlock Text="Quality" FontSize="14.5" FontWeight="Medium" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,12"/>
+                                    <ComboBox Style="{StaticResource DarkComboBox}"
+                                              ItemsSource="{Binding QualityOptions}"
+                                              SelectedItem="{Binding SelectedQuality}"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ردیف پایین: طیف صوتی تمام عرض -->
+                    <controls:BottomSpectrumControl Grid.Row="3" Margin="0,8,0,0"
+                                                    AudioLevel="{Binding AudioLevel}"
+                                                    IsActive="{Binding IsListening}"/>
+                </Grid>
+
+                <!-- ==================== صفحه SETTINGS ==================== -->
+                <ScrollViewer Grid.Row="1" Margin="26,4,26,20" VerticalScrollBarVisibility="Auto"
+                              Visibility="{Binding IsSettingsPage, Converter={StaticResource BoolToVis}}">
+                    <StackPanel MaxWidth="740" HorizontalAlignment="Left">
+                        <TextBlock Text="Settings &amp; Stream DSP" FontSize="22" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,14"/>
+
+                        <!-- نوار بازخورد لحظه‌ای -->
+                        <TextBlock Text="{Binding FeedbackMessage}" Foreground="#00F5A0" FontSize="12.5" Margin="0,0,0,12"/>
+
+                        <!-- کارت خروجی میکروفن مجازی -->
+                        <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,12">
+                                    <TextBlock Text="Virtual Microphone Output (WASAPI)" FontSize="15" FontWeight="SemiBold" Foreground="White"/>
+                                    <Button Style="{StaticResource GlassPillButton}" Content="Refresh" HorizontalAlignment="Right"
+                                            Command="{Binding RefreshAudioDevicesCommand}"/>
+                                </Grid>
+
+                                <ComboBox Style="{StaticResource DarkComboBox}"
+                                          ItemsSource="{Binding OutputDevices}"
+                                          SelectedItem="{Binding SelectedOutputDevice}" Margin="0,0,0,12"/>
+
+                                <CheckBox Content="Allow Speaker Monitoring (Hear Yourself — OFF by default to prevent echo)"
+                                          IsChecked="{Binding AllowSpeakerMonitor}" Foreground="#E2E8FF" Margin="0,0,0,12"/>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Style="{StaticResource GlassPillButton}" Content="▶ Play 440Hz Test Tone"
+                                            Command="{Binding TestAudioOutputCommand}" Margin="0,0,10,0"/>
+                                    <Button Style="{StaticResource GlassPillButton}" Content="Download VB-Cable"
+                                            Command="{Binding DownloadVbCableCommand}" Margin="0,0,10,0"/>
+                                    <Button Style="{StaticResource GlassPillButton}" Content="Windows Recording Settings"
+                                            Command="{Binding OpenSoundRecordingSettingsCommand}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- کارت شبکه، پورت دستی و فایروال -->
+                        <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Network, Ports &amp; USB Bridge" FontSize="15" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,12"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,14" VerticalAlignment="Center">
+                                    <TextBlock Foreground="#A8B5E0" FontSize="13.5" VerticalAlignment="Center">
+                                        <Run Text="PC Local IP: "/><Run Text="{Binding LocalIpAddress, Mode=OneWay}" Foreground="#00F0FF" FontWeight="Bold"/>
+                                    </TextBlock>
+                                    <Button Style="{StaticResource GlassPillButton}" Content="Copy IP" Command="{Binding CopyIpAddressCommand}" Margin="14,0,10,0"/>
+                                    <Button Style="{StaticResource GlassPillButton}" Content="Allow Firewall UDP" Command="{Binding OpenFirewallPortCommand}"/>
+                                </StackPanel>
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                        <TextBlock Text="Wi-Fi UDP Port" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                        <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding UdpPortText, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                                        <TextBlock Text="USB TCP Port" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                        <TextBox Style="{StaticResource DarkTextBox}" Text="{Binding UsbPortText, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="2" Style="{StaticResource GlassPillButton}" Content="Apply Ports"
+                                            Command="{Binding ApplyNetworkPortsCommand}" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
+                                </Grid>
+
+                                <CheckBox Content="Auto-Detect Android USB via ADB Reverse" IsChecked="{Binding AutoAdbEnabled}" Foreground="White" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- کارت پردازش صدای استریم -->
+                        <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                                BorderThickness="1" CornerRadius="16" Padding="20">
+                            <StackPanel>
+                                <TextBlock Text="Stream Audio Processing (PC Side)" FontSize="15" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,14"/>
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Output Gain Boost" Foreground="{StaticResource TextSecondary}"/>
+                                    <TextBlock HorizontalAlignment="Right" Foreground="#00F0FF" FontWeight="SemiBold"
+                                               Text="{Binding GainValue, StringFormat={}{0:0.0}x}"/>
+                                </Grid>
+                                <Slider Minimum="0.5" Maximum="3.0" Value="{Binding GainValue}" TickFrequency="0.1" IsSnapToTickEnabled="True" Margin="0,0,0,14"/>
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="Noise Gate Threshold (Keep 0% when Android AI Denoise is ON)" Foreground="{StaticResource TextSecondary}"/>
+                                    <TextBlock HorizontalAlignment="Right" Foreground="#00F0FF" FontWeight="SemiBold"
+                                               Text="{Binding NoiseGatePercent, StringFormat={}{0:0.0}%}"/>
+                                </Grid>
+                                <Slider Minimum="0" Maximum="20" Value="{Binding NoiseGatePercent}" TickFrequency="0.5" IsSnapToTickEnabled="True" Margin="0,0,0,14"/>
+
+                                <Grid Margin="0,0,0,8">
+                                    <TextBlock Text="WASAPI Target Latency" Foreground="{StaticResource TextSecondary}"/>
+                                    <TextBlock HorizontalAlignment="Right" Foreground="#00F5A0" FontWeight="SemiBold"
+                                               Text="{Binding LatencyMs, StringFormat={}{0} ms}"/>
+                                </Grid>
+                                <Slider Minimum="5" Maximum="30" Value="{Binding LatencyMs}" TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,0,0,14"/>
+
+                                <CheckBox Content="Enable Soft Limiter (Prevents Clipping)" IsChecked="{Binding EnableLimiter}" Foreground="White"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ==================== صفحه ABOUT ==================== -->
+                <Grid Grid.Row="1" Margin="26,4,26,20" Visibility="{Binding IsAboutPage, Converter={StaticResource BoolToVis}}">
+                    <Border Background="{StaticResource CardBgBrush}" BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="16" Padding="26" VerticalAlignment="Top" MaxWidth="680" HorizontalAlignment="Left">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                <Border Width="54" Height="54" CornerRadius="14" Background="#1A1E29" Margin="0,0,14,0" ClipToBounds="True">
+                                    <Image Source="pack://application:,,,/Assets/logo.png" Stretch="UniformToFill"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Phone Mic for Windows" FontSize="22" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="Version 1.3.1 Final (Anti-Echo)  •  Zero-GC Low-Latency Receiver" FontSize="13" Foreground="#00F0FF" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBlock TextWrapping="Wrap" Foreground="#C4CEEE" FontSize="13.5" LineHeight="22">
+                                Built to pair seamlessly with Phone Mic for Android v1.3.0 (48 kHz studio PCM with on-device RNNoise AI noise cancellation) over manual Wi-Fi UDP or USB ADB Reverse TCP.
+                            </TextBlock>
+
+                            <TextBlock Text="Quick Setup for Streaming (OBS / Discord):" FontSize="15" FontWeight="SemiBold" Foreground="White" Margin="0,18,0,8"/>
+                            <TextBlock TextWrapping="Wrap" Foreground="#9CA8D1" FontSize="13" LineHeight="22">
+                                1. Install free VB-Audio Virtual Cable driver on Windows.&#x0a;
+                                2. In Phone Mic Settings, ensure 'CABLE Input' is selected and click 'Allow Firewall UDP' once.&#x0a;
+                                3. Enter your PC Local IP and Port (5555) in the Android app and tap Start.&#x0a;
+                                4. In OBS Studio or Discord, choose 'CABLE Output' as your Microphone input.
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
