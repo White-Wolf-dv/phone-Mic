@@ -18,22 +18,6 @@
 
 ---
 
-## Table of Contents
-
-1. [Overview](#overview)
-2. [Key Features](#key-features)
-3. [System Architecture & Audio Pipeline](#system-architecture--audio-pipeline)
-4. [Screenshots](#screenshots)
-5. [Requirements & Installation](#requirements--installation)
-6. [Quick Setup for OBS Studio & Discord](#quick-setup-for-obs-studio--discord)
-7. [Configuration & Controls](#configuration--controls)
-8. [Binary Audio Protocol Specification](#binary-audio-protocol-specification)
-9. [Project Structure](#project-structure)
-10. [Building from Source](#building-from-source)
-11. [Troubleshooting](#troubleshooting)
-12. [License](#license)
-
----
 
 ## Overview
 
