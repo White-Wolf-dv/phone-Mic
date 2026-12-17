@@ -52,12 +52,15 @@ Instead of relying on lossy Bluetooth profiles or high-latency compression codec
 
 ---
 
-
+<div align="center">
+  
 ## Screenshots
 
 | Windows Desktop (`v1.3.1`) | Android App (`v1.3.0`) |
 | :---: | :---: |
 | <img src="https://github.com/White-Wolf-dv/phone-Mic/blob/main/doc/windows.png" alt="Phone Mic Windows Dashboard" width="520" /> | <img src="https://github.com/White-Wolf-dv/phone-Mic/blob/main/doc/android.jpg" alt="Phone Mic Android Dashboard" width="210" /> |
+
+</div>
 
 > *Note: Place your app screenshots in a `docs/` directory or update the image paths above before publishing.*
 
