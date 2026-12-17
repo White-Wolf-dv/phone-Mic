@@ -18,6 +18,12 @@
 
 ---
 
+<div align="center">
+  
+  <img src="https://github.com/White-Wolf-dv/White-Wolf-dv/blob/main/Gif/101.gif"  width="500" />
+  
+</div>
+
 
 ## Overview
 
@@ -82,6 +88,13 @@ Instead of relying on lossy Bluetooth profiles or high-latency compression codec
 2. **Android:** Download and install `PhoneMic-Android-v1.3.0-Release-APK` on your smartphone and grant **Microphone** (and **Notification** on Android 13+) permissions when prompted.
 
 ---
+
+<div align="center">
+  
+  <img src="https://github.com/White-Wolf-dv/White-Wolf-dv/blob/main/Gif/136.gif"  width="500" />
+  
+</div>
+
 
 ## Quick Setup for OBS Studio & Discord
 
@@ -242,10 +255,18 @@ PhoneMic/
 
 ---
 
-## License
+## 📄 License
 
-This project is licensed under the **MIT License**. See the `LICENSE` file for details.
+This project is licensed under the **PolyForm Noncommercial License 1.0.0**, with additional attribution requirements.
 
-<p align="center">
-  Developed by <a href="https://github.com/White-Wolf-dv"><strong>White-Wolf-dv</strong></a>
-</p>
+- Free for personal and non-commercial use.
+- Modification and redistribution are permitted for non-commercial purposes.
+- Commercial use, sale, or monetization is prohibited without prior written permission from the original author.
+- Proper credit to the original author must be preserved in any project using this software or any part of it.
+
+**Original Author:** White-Wolf-dv
+
+**Original Repository:** https://github.com/White-Wolf-dv/phone-Mic
+See the [LICENSE](./LICENSE) file for the complete license terms and additional attribution requirements.
+
+© 2026 White-Wolf-dv. All rights reserved.
