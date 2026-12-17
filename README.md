@@ -52,44 +52,6 @@ Instead of relying on lossy Bluetooth profiles or high-latency compression codec
 
 ---
 
-## System Architecture & Audio Pipeline
-
-```text
-┌────────────────────────────────────────────────────────────────────────────┐
-│                        ANDROID DEVICE (v1.3.0)                             │
-│                                                                            │
-│  AudioRecord (48 kHz / 16-bit PCM / 10ms exact frame = 960 bytes)          │
-│       │  [OEM NS/AGC/AEC Bypassed in Raw Studio Mode]                      │
-│       ▼                                                                    │
-│  Mic Gain (0.5x–2.5x) ──► RNNoise RNN (On-Device AI) ──► tanh Soft Limiter │
-│       │                                                                    │
-│       ▼                                                                    │
-│  12-Byte Zero-GC Binary Header                                             │
-│       ├──► Wi-Fi Mode: Direct UDP (Port 5555, DSCP EF 0xB8)                │
-│       └──► USB Mode:   ADB Reverse TCP (127.0.0.1:5556, TCP_NODELAY)       │
-└────────────────────────────────────┬───────────────────────────────────────┘
-                                     │
-                                     ▼
-┌────────────────────────────────────────────────────────────────────────────┐
-│                        WINDOWS PC (v1.3.1)                                 │
-│                                                                            │
-│  UdpAudioReceiver (:5555) / UsbTcpAudioReceiver (:5556) + AdbBridgeService │
-│       │  [Zero-GC ReadOnlySpan<byte>, Sequence & Drift Management]         │
-│       ▼                                                                    │
-│  DspProcessor (Output Gain, Optional Noise Gate, tanh Soft Limiter)        │
-│       │                                                                    │
-│       ▼                                                                    │
-│  NAudio WASAPI Out (Shared Event-Sync, 10 ms) ──► CABLE Input (VB-Cable)   │
-│                                                        │                   │
-│                                                        ▼                   │
-│                                             CABLE Output (Virtual Mic)     │
-│                                             ├──► OBS Studio                │
-│                                             ├──► Discord / Teams           │
-│                                             └──► Windows Recording Device  │
-└────────────────────────────────────────────────────────────────────────────┘
-```
-
----
 
 ## Screenshots
 
