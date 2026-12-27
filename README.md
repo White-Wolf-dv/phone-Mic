@@ -7,8 +7,8 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Windows-v1.3.1-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows v1.3.1" />
-    <img src="https://img.shields.io/badge/Android-v1.3.0-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android v1.3.0" />
+    <img src="https://img.shields.io/badge/Windows-v1.3.1-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows v2.0.0" />
+    <img src="https://img.shields.io/badge/Android-v1.3.0-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android v2.0.0" />
     <img src="https://img.shields.io/badge/.NET-11%20WPF-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 11 WPF" />
     <img src="https://img.shields.io/badge/Kotlin-2.4%20%7C%20Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin Jetpack Compose" />
     <img src="https://img.shields.io/badge/AI%20Denoise-RNNoise%20On--Device-00D4FF?style=for-the-badge" alt="RNNoise On-Device" />
@@ -51,7 +51,7 @@ Instead of relying on lossy Bluetooth profiles or high-latency compression codec
 * **Uninterrupted Background Operation:** Android `Foreground Service` (`foregroundServiceType="microphone"`) paired with `PARTIAL_WAKE_LOCK`, `WIFI_MODE_FULL_LOW_LATENCY`, and lock-screen **Mute / Resume / Stop** controls.
 
 ### Anti-Echo & Desktop Experience
-* **Default Anti-Echo Protection (Windows v1.3.1):** Strictly locks audio routing to virtual audio cables (`CABLE Input`, `VB-Audio`, `VoiceMeeter Input`) and mutes speaker playback by default (`AllowSpeakerMonitor = false`) so you never hear your own voice.
+* **Default Anti-Echo Protection (Windows v2.0.0):** Strictly locks audio routing to virtual audio cables (`CABLE Input`, `VB-Audio`, `VoiceMeeter Input`) and mutes speaker playback by default (`AllowSpeakerMonitor = false`) so you never hear your own voice.
 * **Windows Echo Diagnostics:** Automatically inspects Windows registry settings to warn you if *"Listen to this device"* is enabled on `CABLE Output`, with one-click shortcuts to Windows Sound Recording Settings (`mmsys.cpl,,1`) and VB-Cable download.
 * **Persistent Settings:** Automatically saves all preferences on both Windows (`%AppData%\PhoneMic\settings.json`) and Android (`SharedPreferences`).
 * **Modern Borderless UI:** 60 FPS GPU-friendly audio visualizers (paused automatically when minimized/hidden), custom non-neon studio icon, one-click **Copy IP**, and one-click **Allow Firewall UDP**.
@@ -62,7 +62,7 @@ Instead of relying on lossy Bluetooth profiles or high-latency compression codec
   
 ## Screenshots
 
-| Windows Desktop (`v1.3.1`) | Android App (`v1.3.0`) |
+| Windows Desktop (`v2.0.0`) | Android App (`v2.0.0`) |
 | :---: | :---: |
 | <img src="https://github.com/White-Wolf-dv/phone-Mic/blob/main/doc/windows.png" alt="Phone Mic Windows Dashboard" width="520" /> | <img src="https://github.com/White-Wolf-dv/phone-Mic/blob/main/doc/android.jpg" alt="Phone Mic Android Dashboard" width="210" /> |
 
