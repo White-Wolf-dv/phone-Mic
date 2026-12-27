@@ -4,3 +4,5 @@
 
 # Count Inno Setup scripts as C#
 *.iss linguist-language=C#
+*.xml linguist-language=C#
+*.xaml linguist-language=C#
