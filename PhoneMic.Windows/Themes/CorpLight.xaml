@@ -1,0 +1,154 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Phone Mic: Corp Light (High-Contrast Daylight HUD) -->
+    <!-- Rule: NEVER render #FCEE0A text on #ECEEE6/#F9FAF6/#FFFFFF. Ground yellow on #11141B. -->
+    <!-- Verified WCAG 2.2 ratios from design-system/MASTER.md -->
+
+    <sys:String x:Key="ThemeId">Light</sys:String>
+    <sys:Boolean x:Key="IsLightThemeFlag">True</sys:Boolean>
+
+    <!-- Core Colors -->
+    <Color x:Key="BgColor">#ECEEE6</Color>
+    <Color x:Key="SidebarColor">#11141B</Color>
+    <Color x:Key="PanelColor">#F9FAF6</Color>
+    <Color x:Key="PanelElevColor">#FFFFFF</Color>
+    <Color x:Key="PanelHoverColor">#F0F2EC</Color>
+    <Color x:Key="MeterBgColor">#11141B</Color>
+
+    <Color x:Key="TextColor">#12161F</Color>
+    <Color x:Key="TextStrongColor">#06080C</Color>
+    <Color x:Key="MutedColor">#4B5568</Color>
+
+    <Color x:Key="LineColor">#C7CDD8</Color>
+    <Color x:Key="LineStrongColor">#5C6678</Color>
+
+    <Color x:Key="YellowColor">#FCEE0A</Color>
+    <Color x:Key="YellowInkColor">#07080D</Color>
+    <Color x:Key="YellowSoftColor">#1FFCEE0A</Color>
+    <Color x:Key="YellowSurfaceDarkColor">#11141B</Color>
+
+    <Color x:Key="CyanColor">#00687A</Color>
+    <Color x:Key="CyanInkColor">#FFFFFF</Color>
+    <Color x:Key="CyanSoftColor">#1C00687A</Color>
+
+    <Color x:Key="LimeColor">#006D46</Color>
+    <Color x:Key="LimeInkColor">#FFFFFF</Color>
+    <Color x:Key="LimeSoftColor">#1C006D46</Color>
+
+    <Color x:Key="CrimsonColor">#B8103A</Color>
+    <Color x:Key="CrimsonInkColor">#FFFFFF</Color>
+    <Color x:Key="CrimsonSoftColor">#1CB8103A</Color>
+
+    <Color x:Key="GridLineColor">#0E0A0E16</Color>
+    <Color x:Key="ScanlineColor">#05000000</Color>
+    <sys:Double x:Key="ScanlineAlpha">0.018</sys:Double>
+
+    <!-- Surface Brushes -->
+    <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}"/>
+    <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}"/>
+    <SolidColorBrush x:Key="PanelElevBrush" Color="{StaticResource PanelElevColor}"/>
+    <SolidColorBrush x:Key="PanelHoverBrush" Color="{StaticResource PanelHoverColor}"/>
+    <SolidColorBrush x:Key="MeterBgBrush" Color="{StaticResource MeterBgColor}"/>
+    <SolidColorBrush x:Key="MeterBorderBrush" Color="#11141B"/>
+
+    <!-- Text Brushes -->
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+    <SolidColorBrush x:Key="TextStrongBrush" Color="{StaticResource TextStrongColor}"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}"/>
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#F3F6FB"/>
+    <SolidColorBrush x:Key="SidebarMutedBrush" Color="#98A6BB"/>
+    <SolidColorBrush x:Key="SidebarStrongBrush" Color="#5B6C8A"/>
+    <SolidColorBrush x:Key="SidebarDividerBrush" Color="#262D3B"/>
+
+    <!-- Border Brushes -->
+    <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}"/>
+    <SolidColorBrush x:Key="LineStrongBrush" Color="{StaticResource LineStrongColor}"/>
+
+    <!-- Accent Brushes -->
+    <SolidColorBrush x:Key="YellowBrush" Color="{StaticResource YellowColor}"/>
+    <SolidColorBrush x:Key="YellowInkBrush" Color="{StaticResource YellowInkColor}"/>
+    <SolidColorBrush x:Key="YellowSoftBrush" Color="{StaticResource YellowSoftColor}"/>
+    <SolidColorBrush x:Key="YellowSurfaceDarkBrush" Color="{StaticResource YellowSurfaceDarkColor}"/>
+
+    <SolidColorBrush x:Key="CyanBrush" Color="{StaticResource CyanColor}"/>
+    <SolidColorBrush x:Key="CyanInkBrush" Color="{StaticResource CyanInkColor}"/>
+    <SolidColorBrush x:Key="CyanSoftBrush" Color="{StaticResource CyanSoftColor}"/>
+
+    <SolidColorBrush x:Key="LimeBrush" Color="{StaticResource LimeColor}"/>
+    <SolidColorBrush x:Key="LimeInkBrush" Color="{StaticResource LimeInkColor}"/>
+    <SolidColorBrush x:Key="LimeSoftBrush" Color="{StaticResource LimeSoftColor}"/>
+
+    <SolidColorBrush x:Key="CrimsonBrush" Color="{StaticResource CrimsonColor}"/>
+    <SolidColorBrush x:Key="CrimsonInkBrush" Color="{StaticResource CrimsonInkColor}"/>
+    <SolidColorBrush x:Key="CrimsonSoftBrush" Color="{StaticResource CrimsonSoftColor}"/>
+    <SolidColorBrush x:Key="CrimsonOnSoftElevBrush" Color="#B8103A"/>
+
+    <!-- Semantic HUD Brushes (Yellow strictly grounded on #11141B in Corp Light) -->
+    <SolidColorBrush x:Key="HazardTextBrush" Color="#FCEE0A"/>
+    <SolidColorBrush x:Key="HazardBadgeBgBrush" Color="#11141B"/>
+    <SolidColorBrush x:Key="HazardBadgeBorderBrush" Color="#11141B"/>
+    <SolidColorBrush x:Key="ActiveNavBgBrush" Color="#FCEE0A"/>
+    <SolidColorBrush x:Key="ActiveNavFgBrush" Color="#07080D"/>
+    <SolidColorBrush x:Key="TitleAccentRuleBrush" Color="#11141B"/>
+    <SolidColorBrush x:Key="FocusOuterBrush" Color="#12161F"/>
+    <SolidColorBrush x:Key="FocusInnerBrush" Color="#FCEE0A"/>
+    <SolidColorBrush x:Key="TopbarBrush" Color="#F2F4EE"/>
+    <SolidColorBrush x:Key="ControlDeckBrush" Color="#E4E7DE"/>
+    <SolidColorBrush x:Key="BannerBgBrush" Color="#11141B"/>
+    <SolidColorBrush x:Key="BannerBorderBrush" Color="#11141B"/>
+    <SolidColorBrush x:Key="BannerTitleBrush" Color="#FCEE0A"/>
+    <SolidColorBrush x:Key="BannerTextBrush" Color="#F3F6FB"/>
+    <SolidColorBrush x:Key="ReactorCoreBgBrush" Color="#11141B"/>
+    <SolidColorBrush x:Key="ReactorRingBrush" Color="#00687A"/>
+    <SolidColorBrush x:Key="ReactorGlyphBrush" Color="#FCEE0A"/>
+    <SolidColorBrush x:Key="GridLineBrush" Color="{StaticResource GridLineColor}"/>
+    <SolidColorBrush x:Key="VuInactiveBrush" Color="#242B38"/>
+    <SolidColorBrush x:Key="VuYellowBorderBrush" Color="#11141B"/>
+    <!-- Recessed dark instrument trough allows crisp Edgerunners neon telemetry colors -->
+    <Color x:Key="VuNormalColor">#00E5F5</Color>
+    <Color x:Key="VuHighColor">#FCEE0A</Color>
+    <Color x:Key="VuPeakColor">#FF2A5F</Color>
+
+    <!-- Diagonal Hazard Stripe Brush (4px bar) -->
+    <DrawingBrush x:Key="HazardStripeBrush" TileMode="Tile" Viewport="0,0,16,16" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#11141B">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,16,16"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#FCEE0A">
+                    <GeometryDrawing.Geometry>
+                        <PathGeometry Figures="M0,16 L8,0 L16,0 L8,16 Z"/>
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <!-- Sandevistan Sweep Gradient (darker translucent tint for light canvas) -->
+    <LinearGradientBrush x:Key="SandevistanSweepBrush" StartPoint="0,0.5" EndPoint="1,0.5">
+        <GradientStop Color="#0000687A" Offset="0.0"/>
+        <GradientStop Color="#2C00687A" Offset="0.35"/>
+        <GradientStop Color="#3EFCEE0A" Offset="0.52"/>
+        <GradientStop Color="#1C11141B" Offset="0.72"/>
+        <GradientStop Color="#0011141B" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Accent Gradient for Reactor Ring -->
+    <LinearGradientBrush x:Key="AccentSweepGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#00687A" Offset="0.0"/>
+        <GradientStop Color="#FCEE0A" Offset="0.52"/>
+        <GradientStop Color="#11141B" Offset="1.0"/>
+    </LinearGradientBrush>
+
+    <!-- Compat Aliases -->
+    <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextColor}"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource MutedColor}"/>
+    <SolidColorBrush x:Key="CardBgBrush" Color="{StaticResource PanelColor}"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="{StaticResource LineStrongColor}"/>
+</ResourceDictionary>

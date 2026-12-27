@@ -8,6 +8,7 @@ using PhoneMic.Windows.Core.Network;
 using PhoneMic.Windows.Core.Protocol;
 using PhoneMic.Windows.Core.Settings;
 using PhoneMic.Windows.Models;
+using PhoneMic.Windows.Themes;
 
 namespace PhoneMic.Windows.ViewModels;
 
@@ -27,6 +28,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private readonly AppSettings _settings;
 
     private double _smoothedLevel;
+    private double _peakHold;
     private string _usbModelName = "Android Phone";
     private bool _isUsbConnected;
     private bool _isWifiConnected;
@@ -47,7 +49,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     [ObservableProperty] private double _audioLevel;
     [ObservableProperty] private int _audioLevelPercent;
+    [ObservableProperty] private double _peakLevel;
+    [ObservableProperty] private bool _isOverdrive;
+    [ObservableProperty] private bool _isMutedState;
     [ObservableProperty] private int _packetLossCount;
+
+    [ObservableProperty] private string _themeMode = ThemeManager.DarkTheme;
+    [ObservableProperty] private bool _isFxEnabled = true;
 
     [ObservableProperty] private AudioQualityOption _selectedQuality;
     [ObservableProperty] private AudioDeviceOption? _selectedOutputDevice;
@@ -85,8 +93,49 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public bool IsSettingsPage => CurrentPage == NavPage.Settings;
     public bool IsAboutPage => CurrentPage == NavPage.About;
 
-    public string PauseButtonLabel => IsPaused ? "Resume" : "Pause";
-    public string StopButtonLabel => IsListening ? "Stop" : "Start";
+    public bool IsDarkTheme => string.Equals(ThemeMode, ThemeManager.DarkTheme, StringComparison.OrdinalIgnoreCase);
+    public bool IsLightTheme => !IsDarkTheme;
+    public bool IsGainOverdrive => GainValue >= 2.0;
+
+    public string ThemeLabel => IsDarkTheme ? "DARK" : "LIGHT";
+    public string FxLabel => IsFxEnabled ? "FX: ON" : "FX: OFF";
+
+    public string ActivePageCode => CurrentPage switch
+    {
+        NavPage.Settings => "CFG-02",
+        NavPage.About => "DOC-03",
+        _ => "CON-01"
+    };
+
+    public string ActivePageTitle => CurrentPage switch
+    {
+        NavPage.Settings => "SYSTEM CONFIG",
+        NavPage.About => "PROTOCOL DOSSIER",
+        _ => "RECEIVER CONSOLE"
+    };
+
+    public string EngineStateTag
+    {
+        get
+        {
+            if (!IsListening) return "HALTED";
+            if (IsPaused) return "MUTED";
+            return IsConnected ? "ACTIVE" : "STANDBY";
+        }
+    }
+
+    public string MicCoreTag
+    {
+        get
+        {
+            if (!IsListening) return "STOPPED";
+            if (IsPaused) return "PAUSED";
+            return IsConnected ? "ONLINE" : "STANDBY";
+        }
+    }
+
+    public string PauseButtonLabel => IsPaused ? "RESUME" : "PAUSE";
+    public string StopButtonLabel => IsListening ? "STOP" : "START";
 
     public int ParsedUdpPort => int.TryParse(UdpPortText, out int p) && p is >= 1 and <= 65535 ? p : 5555;
     public int ParsedUsbPort => int.TryParse(UsbPortText, out int p) && p is >= 1 and <= 65535 ? p : 5556;
@@ -105,6 +154,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _autoAdbEnabled = _settings.AutoAdbEnabled;
         _udpPortText = _settings.UdpPort.ToString();
         _usbPortText = _settings.UsbPort.ToString();
+        _themeMode = ThemeManager.Normalize(_settings.ThemeMode);
+        _isFxEnabled = _settings.IsFxEnabled;
+        ThemeManager.Apply(_themeMode);
 
         _audioEngine.AllowSpeakerMonitor = _allowSpeakerMonitor;
         _audioEngine.Dsp.Gain = (float)_gainValue;
@@ -231,10 +283,16 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             ? _smoothedLevel + (target - _smoothedLevel) * 0.45
             : _smoothedLevel + (target - _smoothedLevel) * 0.16;
 
+        _peakHold = _smoothedLevel >= _peakHold
+            ? _smoothedLevel
+            : Math.Max(0.0, _peakHold - 0.015);
+
         RunOnUi(() =>
         {
             AudioLevel = _smoothedLevel;
             AudioLevelPercent = (int)Math.Round(_smoothedLevel * 100);
+            PeakLevel = _peakHold;
+            IsOverdrive = _smoothedLevel >= 0.85;
         });
     }
 
@@ -268,35 +326,53 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         if (!IsListening)
         {
-            StatusTitle = "Stopped";
-            StatusSubtitle = "Press Start to listen for your phone microphone.";
-            ListeningLabel = "Stopped";
+            StatusTitle = "RECEIVER HALTED";
+            StatusSubtitle = "Press START to listen for your phone microphone.";
+            ListeningLabel = "OFFLINE // PRESS START";
             DeviceStatusText = "Offline";
             AudioLevel = 0;
             AudioLevelPercent = 0;
+            PeakLevel = 0;
+            _peakHold = 0;
+            IsOverdrive = false;
+            IsMutedState = true;
+            NotifyStatusFlags();
             return;
         }
 
         if (IsConnected)
         {
-            StatusTitle = "Connected";
+            StatusTitle = IsPaused ? "LINK PAUSED" : "LINK ACTIVE";
             StatusSubtitle = IsVirtualCableInstalled
                 ? "Routing silently to VB-Cable (Zero Echo)."
-                : (AllowSpeakerMonitor ? "Monitoring on Speakers (Test Mode)." : "Connected • Install VB-Cable for virtual mic output.");
-            DeviceStatusText = "Online";
-            ListeningLabel = IsPaused ? "Paused" : "Listening...";
+                : (AllowSpeakerMonitor ? "Monitoring on Speakers (Test Mode)." : "Connected // Install VB-Cable for virtual mic output.");
+            DeviceStatusText = IsPaused ? "Muted" : "Online";
+            ListeningLabel = IsPaused ? "MUTED // INPUT PAUSED" : "SIGNAL LOCKED // STREAMING";
+            IsMutedState = IsPaused;
         }
         else
         {
-            StatusTitle = "Waiting for phone...";
-            StatusSubtitle = $"Enter IP {LocalIpAddress}  •  Port {ParsedUdpPort} in Android app (or connect USB)";
+            StatusTitle = "AWAITING SIGNAL";
+            StatusSubtitle = $"IP {LocalIpAddress} // PORT {ParsedUdpPort} (or connect USB)";
             DeviceName = "No Device";
             DeviceStatusText = "Offline";
-            ConnectionBadge = "Standby";
-            ListeningLabel = "Waiting for phone...";
+            ConnectionBadge = "STANDBY";
+            ListeningLabel = "STANDBY // LISTENING FOR LINK";
             AudioLevel = 0;
             AudioLevelPercent = 0;
+            PeakLevel = 0;
+            _peakHold = 0;
+            IsOverdrive = false;
+            IsMutedState = false;
         }
+
+        NotifyStatusFlags();
+    }
+
+    private void NotifyStatusFlags()
+    {
+        OnPropertyChanged(nameof(EngineStateTag));
+        OnPropertyChanged(nameof(MicCoreTag));
     }
 
     private void PersistSettings()
@@ -312,6 +388,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _settings.LatencyMs = LatencyMs;
         _settings.AutoAdbEnabled = AutoAdbEnabled;
         _settings.PreferredSampleRate = SelectedQuality.SampleRate;
+        _settings.ThemeMode = ThemeManager.Normalize(ThemeMode);
+        _settings.IsFxEnabled = IsFxEnabled;
         SettingsService.Save(_settings);
     }
 
@@ -320,6 +398,30 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(IsHomePage));
         OnPropertyChanged(nameof(IsSettingsPage));
         OnPropertyChanged(nameof(IsAboutPage));
+        OnPropertyChanged(nameof(ActivePageCode));
+        OnPropertyChanged(nameof(ActivePageTitle));
+    }
+
+    partial void OnThemeModeChanged(string value)
+    {
+        string normalized = ThemeManager.Normalize(value);
+        if (!string.Equals(value, normalized, StringComparison.Ordinal))
+        {
+            ThemeMode = normalized;
+            return;
+        }
+
+        ThemeManager.Apply(normalized);
+        OnPropertyChanged(nameof(IsDarkTheme));
+        OnPropertyChanged(nameof(IsLightTheme));
+        OnPropertyChanged(nameof(ThemeLabel));
+        PersistSettings();
+    }
+
+    partial void OnIsFxEnabledChanged(bool value)
+    {
+        OnPropertyChanged(nameof(FxLabel));
+        PersistSettings();
     }
 
     partial void OnIsPausedChanged(bool value)
@@ -332,6 +434,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     partial void OnIsListeningChanged(bool value)
     {
         OnPropertyChanged(nameof(StopButtonLabel));
+        NotifyStatusFlags();
     }
 
     partial void OnAllowSpeakerMonitorChanged(bool value)
@@ -377,6 +480,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     partial void OnGainValueChanged(double value)
     {
         _audioEngine.Dsp.Gain = (float)value;
+        OnPropertyChanged(nameof(IsGainOverdrive));
         PersistSettings();
     }
 
@@ -412,6 +516,24 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (Enum.TryParse<NavPage>(pageName, out var page))
             CurrentPage = page;
+    }
+
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        ThemeMode = IsDarkTheme ? ThemeManager.LightTheme : ThemeManager.DarkTheme;
+    }
+
+    [RelayCommand]
+    private void SetThemeMode(string mode)
+    {
+        ThemeMode = ThemeManager.Normalize(mode);
+    }
+
+    [RelayCommand]
+    private void ToggleFx()
+    {
+        IsFxEnabled = !IsFxEnabled;
     }
 
     [RelayCommand]

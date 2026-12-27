@@ -3,10 +3,10 @@
 ;   dotnet publish -c Release -r win-x64 --self-contained false
 
 #define MyAppName "Phone Mic"
-#define MyAppVersion "1.3.1"
+#define MyAppVersion "2.0.0"
 #define MyAppPublisher "White-Wolf-dv"
 #define MyAppExeName "PhoneMic.exe"
-#define PublishDir "..\bin\Release\net11.0-windows10.0.19041.0\win-x64\publish"
+#define PublishDir "..\bin\Release\net11.0-windows10.0.19041.0\win-x64"
 
 [Setup]
 AppId={{E8A74C1B-5F93-4D62-9A2E-8C41B9D72F01}

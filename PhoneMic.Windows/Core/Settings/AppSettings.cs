@@ -15,6 +15,8 @@ public sealed class AppSettings
     public int LatencyMs { get; set; } = 10;
     public bool AutoAdbEnabled { get; set; } = true;
     public int PreferredSampleRate { get; set; } = 48000;
+    public string ThemeMode { get; set; } = "Dark";
+    public bool IsFxEnabled { get; set; } = true;
 }
 
 public static class SettingsService
