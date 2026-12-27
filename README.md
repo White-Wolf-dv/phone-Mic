@@ -7,8 +7,8 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Windows-v1.3.1-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows v2.0.0" />
-    <img src="https://img.shields.io/badge/Android-v1.3.0-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android v2.0.0" />
+    <img src="https://img.shields.io/badge/Windows-v2.0.0-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows v2.0.0" />
+    <img src="https://img.shields.io/badge/Android-v2.0.0-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android v2.0.0" />
     <img src="https://img.shields.io/badge/.NET-11%20WPF-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 11 WPF" />
     <img src="https://img.shields.io/badge/Kotlin-2.4%20%7C%20Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin Jetpack Compose" />
     <img src="https://img.shields.io/badge/AI%20Denoise-RNNoise%20On--Device-00D4FF?style=for-the-badge" alt="RNNoise On-Device" />
