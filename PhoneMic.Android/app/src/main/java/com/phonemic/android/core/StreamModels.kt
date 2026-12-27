@@ -17,6 +17,11 @@ enum class MicSourceMode(val label: String) {
     VOICE_COMM("Voice Optimized (AGC/NS)")
 }
 
+enum class AppThemeMode(val label: String, val code: String) {
+    DARK("Night City", "DARK"),
+    LIGHT("Corp Light", "LIGHT")
+}
+
 data class StreamState(
     val isStreaming: Boolean = false,
     val isConnected: Boolean = false,
@@ -33,6 +38,8 @@ data class StreamState(
     val aiNoiseStrength: Float = 1.0f,
     val micGain: Float = 1.0f,
     val keepScreenOn: Boolean = false,
+    val themeMode: AppThemeMode = AppThemeMode.DARK,
+    val fxEnabled: Boolean = true,
     val aiEngineActive: Boolean = false,
     val aiSpeechProbability: Float = 0f,
     val micLevel: Float = 0f,
