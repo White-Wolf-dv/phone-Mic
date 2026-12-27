@@ -121,7 +121,7 @@ Instead of relying on lossy Bluetooth profiles or high-latency compression codec
 
 ## Configuration & Controls
 
-### Windows App (`v1.3.1`)
+### Windows App (`v2.0.0`)
 | Setting | Default | Range / Behavior |
 | :--- | :--- | :--- |
 | **Virtual Microphone Output** | `CABLE Input` | Locked to virtual cables while Anti-Echo is active |
@@ -133,7 +133,7 @@ Instead of relying on lossy Bluetooth profiles or high-latency compression codec
 | **WASAPI Target Latency** | `10 ms` | `5 ms – 30 ms` (increase to `15–20 ms` on weak Wi-Fi) |
 | **Soft Limiter** | `On` | `tanh` soft-clipping above `0.88` full-scale |
 
-### Android App (`v1.3.0`)
+### Android App (`v2.0.0`)
 | Setting | Default | Options / Behavior |
 | :--- | :--- | :--- |
 | **Connection Mode** | `Wi-Fi (IP)` | `Wi-Fi (Manual IP & Port)` or `USB Cable (ADB)` |
