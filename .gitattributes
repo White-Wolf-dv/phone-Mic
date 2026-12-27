@@ -1,0 +1,3 @@
+# Exclude Kotlin files from GitHub language statistics
+*.kt linguist-vendored
+*.kts linguist-vendored
